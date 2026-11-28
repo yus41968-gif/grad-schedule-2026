@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f141e" media="(prefers-color-scheme: dark)">
+  <title>信息学院 2026～2027学年第一学期 硕士研究生课程表</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Crect x='14' y='18' width='36' height='32' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='14' y1='28' x2='50' y2='28' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='24' y1='12' x2='24' y2='21' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='40' y1='12' x2='40' y2='21' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部固定栏 -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="brand-group">
+            <button id="majorTriggerBtn" class="major-pill" type="button" aria-haspopup="dialog" aria-expanded="false">
+              <span class="major-pill-badge">信息学院</span>
+              <span id="currentMajorLabel" class="major-pill-name">26级光学工程</span>
+              <svg class="icon-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5.5 7.75L10 12.25L14.5 7.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="term-subtext">2026～2027学年第一学期 · 硕士研究生</div>
+          </div>
+
+          <div class="header-actions">
+            <nav class="desktop-tabs" aria-label="视图切换">
+              <button class="view-tab" type="button" data-view="day">按日查看</button>
+              <button class="view-tab" type="button" data-view="week">周课表</button>
+              <button class="view-tab" type="button" data-view="courses">课程清单</button>
+            </nav>
+            <button id="themeToggleBtn" class="icon-btn" type="button" title="切换深浅色模式" aria-label="切换深浅色模式">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 2.5V5M12 19V21.5M4.93 4.93L6.7 6.7M17.3 17.3L19.07 19.07M2.5 12H5M19 12H21.5M4.93 19.07L6.7 17.3M17.3 6.7L19.07 4.93" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.3 14.5A8.5 8.5 0 0 1 9.5 3.7a8.5 8.5 0 1 0 10.8 10.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 周次控制栏（在按日和周课表视图显示） -->
+        <div id="weekControlsBar" class="week-bar">
+          <div class="week-nav-group">
+            <button id="prevWeekBtn" class="week-step-btn" type="button" aria-label="上一周">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.25 5.5L7.75 10L12.25 14.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button id="weekPickerBtn" class="week-center-btn" type="button" aria-haspopup="dialog">
+              <span class="week-title-row">
+                <span id="weekTitleText">第 13 周</span>
+                <span id="weekStatusBadge" class="week-badge" hidden>本周</span>
+              </span>
+              <span id="weekDateRangeText" class="week-range">11月23日 - 11月29日</span>
+            </button>
+            <button id="nextWeekBtn" class="week-step-btn" type="button" aria-label="下一周">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M7.75 5.5L12.25 10L7.75 14.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="week-quick-actions">
+            <button id="todayJumpBtn" class="chip-btn chip-primary" type="button" hidden>回到本周</button>
+            <button id="allWeeksToggleBtn" class="chip-btn" type="button">全部周次</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="app-main">
+      <!-- 视图 1：按日查看（手机端默认，大卡片清晰易读） -->
+      <section id="viewDay" class="view-section" aria-label="按日查看课表">
+        <div id="dayStrip" class="day-strip" role="tablist" aria-label="选择星期"></div>
+
+        <div class="section-bar">
+          <div id="daySummaryText" class="summary-text"></div>
+          <button id="dayShowHiddenBtn" class="text-link-btn" type="button" hidden></button>
+        </div>
+
+        <div id="dayCardsContainer" class="day-cards" aria-live="polite"></div>
+      </section>
+
+      <!-- 视图 2：周课表（桌面端默认，手机端可一键切换横向浏览） -->
+      <section id="viewWeek" class="view-section" hidden aria-label="周课表网格视图">
+        <div class="section-bar week-view-bar">
+          <div id="weekSummaryText" class="summary-text"></div>
+          <div class="week-view-toggles">
+            <label class="inline-switch" id="ghostSwitchWrap">
+              <input id="showNonCurrentToggle" type="checkbox">
+              <span>显示非本周</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="timetable-card">
+          <div class="timetable-scroll" id="timetableScroll">
+            <div class="timetable-grid" id="timetableGrid"></div>
+          </div>
+        </div>
+        <div class="mobile-scroll-hint">左右滑动可查看周一至周日完整课表，点击课程查看详情</div>
+      </section>
+
+      <!-- 视图 3：课程清单（检索 / 筛选 / 隐藏未选课程） -->
+      <section id="viewCourses" class="view-section" hidden aria-label="学期课程清单">
+        <div class="courses-toolbar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <input id="courseSearchInput" type="search" placeholder="搜索课程名、任课教师或教室..." autocomplete="off">
+            <button id="clearSearchBtn" class="clear-search-btn" type="button" aria-label="清空搜索" hidden>&times;</button>
+          </div>
+          <div id="categoryChips" class="filter-chips" role="group" aria-label="按课程类别筛选"></div>
+        </div>
+
+        <div class="section-bar">
+          <div id="courseListSummary" class="summary-text"></div>
+          <button id="resetHiddenBtn" class="text-link-btn" type="button" hidden>恢复全部已隐藏课程</button>
+        </div>
+
+        <div id="courseListGrid" class="course-list-grid"></div>
+      </section>
+
+      <!-- 官方课表说明 -->
+      <footer class="official-footer">
+        <div class="footer-card">
+          <div class="footer-title">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M10 9V13.5M10 6.5H10.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>课表说明</span>
+          </div>
+          <ul id="officialNotesList" class="notes-list"></ul>
+          <div id="officialMetaLine" class="footer-meta"></div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- 手机端底部导航栏 -->
+    <nav class="mobile-nav" aria-label="底部导航">
+      <button class="mobile-nav-btn" type="button" data-view="day">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="5" width="16" height="15" rx="3" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M4 10H20M8 3V6M16 3V6M8.5 14.5H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>按日</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-view="week">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M3.5 9.5H20.5M9.2 9.5V19.5M14.8 9.5V19.5" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+        <span>周课表</span>
+      </button>
+      <button class="mobile-nav-btn" type="button" data-view="courses">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 7H19M5 12H19M5 17H14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        <span>课程清单</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 弹窗 1：选择专业 -->
+  <div id="majorModal" class="sheet-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="majorModalTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="majorModalTitle" class="sheet-title">选择年级与专业</h2>
+          <p class="sheet-subtitle">信息学院 · 2026～2027学年第一学期（自动记住您的选择）</p>
+        </div>
+        <button class="sheet-close" type="button" data-close-modal="majorModal" aria-label="关闭">&times;</button>
+      </div>
+      <div id="majorOptionList" class="major-option-list"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：选择周次 -->
+  <div id="weekModal" class="sheet-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="weekModalTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="weekModalTitle" class="sheet-title">选择教学周</h2>
+          <p class="sheet-subtitle">2026年9月7日为第2周周一 · 底部数字表示该周上课节数</p>
+        </div>
+        <button class="sheet-close" type="button" data-close-modal="weekModal" aria-label="关闭">&times;</button>
+      </div>
+      <div id="weekPickerGrid" class="week-picker-grid"></div>
+      <div class="sheet-footer-actions">
+        <button id="modalCurrentWeekBtn" class="btn-secondary" type="button">跳转到本周</button>
+        <button id="modalAllWeeksBtn" class="btn-primary" type="button">查看全部周次总览</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：课程详情 -->
+  <div id="courseModal" class="sheet-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+    <div class="sheet-panel sheet-panel-detail">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="detail-title-wrap">
+          <div id="courseModalBadges" class="badge-row"></div>
+          <h2 id="courseModalTitle" class="sheet-title"></h2>
+        </div>
+        <button class="sheet-close" type="button" data-close-modal="courseModal" aria-label="关闭">&times;</button>
+      </div>
+      <div id="courseModalBody" class="detail-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
